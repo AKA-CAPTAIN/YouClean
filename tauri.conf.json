@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "YouClean",
+  "version": "0.1.0",
+  "identifier": "com.youclean.app",
+  "build": {
+    "frontendDist": "./ui"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "security": {
+      "csp": "default-src 'self' https://www.youtube.com https://youtube.com https://*.youtube.com https://*.googlevideo.com https://*.ytimg.com https://*.gstatic.com data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.youtube.com https://youtube.com https://*.youtube.com; style-src 'self' 'unsafe-inline' https://www.youtube.com https://*.youtube.com https://*.ytimg.com; img-src 'self' data: blob: https://*.youtube.com https://*.ytimg.com https://*.google.com https://*.gstatic.com; media-src 'self' blob: data: https://*.googlevideo.com https://*.youtube.com; connect-src 'self' https://www.youtube.com https://*.youtube.com https://*.googlevideo.com https://*.google.com https://*.gstatic.com wss://*.googlevideo.com;"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico"]
+  }
+}
