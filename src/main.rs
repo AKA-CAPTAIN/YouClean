@@ -21,18 +21,9 @@ fn main() {
             let url = "https://www.youtube.com/".parse::<tauri::Url>().unwrap();
             let privacy_script = r#"
 (() => {
-  const hideAds = () => {
-    document.querySelectorAll(
-      'ytd-ad-slot-renderer, ytd-in-feed-ad-layout-renderer, ytd-promoted-sparkles-web-renderer, ytd-banner-promo-renderer, ytd-player-legacy-desktop-watch-ads-renderer, tp-yt-paper-dialog:has(yt-mealbar-promo-renderer)'
-    ).forEach(el => el.remove());
-  };
-  hideAds();
-  if (document.documentElement) {
-    new MutationObserver(hideAds).observe(document.documentElement, {
-      childList: true,
-      subtree: true
-    });
-  }
+  const style = document.createElement('style');
+  style.textContent = 'ytd-ad-slot-renderer,ytd-in-feed-ad-layout-renderer,ytd-promoted-sparkles-web-renderer,ytd-banner-promo-renderer,ytd-player-legacy-desktop-watch-ads-renderer,tp-yt-paper-dialog:has(yt-mealbar-promo-renderer){display:none!important}';
+  (document.head || document.documentElement).appendChild(style);
 })();
 "#;
             let _window = tauri::WebviewWindowBuilder::new(app, "main", WebviewUrl::External(url))
@@ -42,6 +33,7 @@ fn main() {
                 .resizable(true)
                 .decorations(true)
                 .visible(true)
+                .additional_browser_args("--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,OptimizationHints,MediaRouter,Translate --autoplay-policy=no-user-gesture-required --disable-background-networking --disable-component-update --disable-domain-reliability --disk-cache-size=33554432 --media-cache-size=16777216 --js-flags=--max-old-space-size=256")
                 .initialization_script(privacy_script)
                 .on_navigation(|url| {
                     url.scheme() == "https"
