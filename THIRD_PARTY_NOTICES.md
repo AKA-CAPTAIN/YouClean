@@ -8,3 +8,5 @@ YouClean uses the following major technologies:
 - YouTube: accessed as a third-party web service and governed by Google's terms and policies.
 
 The YouTube and Google names and trademarks belong to their respective owners.
+
+Platform-style preview and icon artwork uses publicly distributed Simple Icons SVG assets. Simple Icons is not affiliated with YouTube or Google.
