@@ -1,29 +1,27 @@
-# YouClean
+# youclean
 
-<img src=".github/assets/youclean-preview.png" alt="YouClean application preview" width="960">
+youtube in a clean window. windows only.
 
-YouTube in a clean, compact window for Windows. 4K and 60 FPS playback work because the webview handles the decoding; the app just gets out of the way.
-
-Under the hood it is Tauri: WebView2 loads youtube.com, navigation stays on YouTube/Google domains, and a small script hides supported ad containers and overlays.
-
-## Requirements
-
-Windows 10 or newer, WebView2 Runtime, Rust, Microsoft C++ Build Tools.
-
-## Build
+## run (this)
 
 ```powershell
 cargo build --release
 ```
 
-The executable is `target\release\youclean.exe`.
+this builds the app. the exe is at `target\release\youclean.exe`.
+you need rust and the c++ build tools. webview2 comes with windows 10 and 11.
 
-## Privacy
+## what it does
 
-YouClean does not run a separate tracking service. It opens YouTube directly and applies local page cleanup. YouTube and Google may still collect data according to their own policies and account settings.
+- opens youtube.com in a native window
+- plays 4k and 60 fps video, because the webview does the decoding
+- hides supported ad containers and overlays with a local script
 
-YouTube is a trademark of Google. This is an unofficial client with no affiliation.
+## privacy
 
-## License
+no tracking of my own. youtube and google still collect data as usual.
+unofficial app, not connected to youtube.
 
-MIT, copyright (c) 2026 AKA-CAPTAIN.
+## license
+
+mit, copyright (c) 2026 aka-captain
