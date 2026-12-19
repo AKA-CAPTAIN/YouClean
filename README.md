@@ -2,53 +2,28 @@
 
 <img src=".github/assets/youclean-preview.png" alt="YouClean application preview" width="960">
 
-A lightweight desktop window for YouTube on Windows.
+YouTube in a clean, compact window for Windows. 4K and 60 FPS playback work because the webview handles the decoding; the app just gets out of the way.
 
-## Overview
+Under the hood it is Tauri: WebView2 loads youtube.com, navigation stays on YouTube/Google domains, and a small script hides supported ad containers and overlays.
 
-YouClean provides a clean, compact window for watching YouTube without a full browser interface.
+## Requirements
 
-## Highlights
+Windows 10 or newer, WebView2 Runtime, Rust, Microsoft C++ Build Tools.
 
-- Native Windows interface
-- Uses Microsoft Edge WebView2
-- Low application overhead
-- Restricted HTTPS navigation
-- DOM cleanup for supported ad containers
-- 4K and 60 FPS playback support
-
-## Getting Started
-
-### Requirements
-
-- Windows 10 or newer
-- WebView2 Runtime
-- Rust
-- Microsoft C++ Build Tools
-
-### Build
+## Build
 
 ```powershell
 cargo build --release
 ```
 
-The built executable will be available at:
-
-```text
-target\release\youclean.exe
-```
+The executable is `target\release\youclean.exe`.
 
 ## Privacy
 
-YouClean does not run a separate tracking service. The application opens YouTube directly and applies local page cleanup to the YouTube interface.
+YouClean does not run a separate tracking service. It opens YouTube directly and applies local page cleanup. YouTube and Google may still collect data according to their own policies and account settings.
 
-YouTube and Google may still collect data according to their own policies and account settings.
+YouTube is a trademark of Google. This is an unofficial client with no affiliation.
 
 ## License
 
-Copyright (c) 2026 AKA-CAPTAIN
-Licensed under the MIT License. See [LICENSE](LICENSE).
-
-## Trademark Notice
-
-YouTube and YouTube logos are trademarks of Google LLC. YouClean is an independent project and is not affiliated with, endorsed by, or sponsored by Google LLC or YouTube.
+MIT, copyright (c) 2026 AKA-CAPTAIN.
